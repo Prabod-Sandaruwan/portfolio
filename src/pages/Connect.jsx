@@ -13,7 +13,7 @@ export default function Connect() {
   // Dynamically load EmailJS CDN if not present
   useEffect(() => {
     if (window.emailjs) {
-      try { window.emailjs.init('d-mZyK9wTtMI2PKgq') } catch (e) {}
+      try { window.emailjs.init('d-mZyK9wTtMI2PKgq') } catch (e) { }
       return
     }
 

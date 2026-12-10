@@ -4,12 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
   <meta name="author" content="Prabod Sandaruwan" />
   <meta name="description"
     content="Prabod Sandaruwan — Front-End Developer. Portfolio showcasing projects, skills and contact information." />
   <meta name="keywords" content="Prabod Sandaruwan, Front-End Developer, React, JavaScript, portfolio, web developer" />
   <meta name="robots" content="index, follow" />
   <title>Prabod Sandaruwan — Front-End Developer | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <style>
     html,
     body,
@@ -235,8 +237,6 @@
     }
   </style>
   <link rel="canonical" href="https://www.prabodsandaruwan.dev/" />
-  <!-- Preload hero/profile image to improve Largest Contentful Paint -->
-  <link rel="preload" as="image" href="/profile.webp">
   <!-- Open Graph / Facebook -->
   <meta property="og:title" content="Prabod Sandaruwan — Front-End Developer | Portfolio" />
   <meta property="og:description"
@@ -458,7 +458,9 @@
       window.addEventListener('load', () => {
         documentReady = true;
         updateProgress();
+        window.setTimeout(onRouteReady, 800);
       }, { once: true });
+      window.setTimeout(onRouteReady, 3000);
 
       if (document.fonts) {
         document.fonts.ready.then(() => {

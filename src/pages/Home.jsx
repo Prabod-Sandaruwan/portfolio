@@ -1,58 +1,135 @@
-import { Typewriter } from 'react-simple-typewriter';
-import './pages.css'
+import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { motion as Motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
+import Hero3DBackground from '../components/Hero3DBackground';
+import './Home.css';
 
 export default function Home() {
-    return (
-        <section id='home-main-container'>
-          <img src="/head-g.svg" alt="" id="head-gradient-image" loading="lazy" aria-hidden="true" />
-            <div id="home-hero">
-                <div className="home-hero-text">
-                    <h1 className="home-hero-title home-hero-item" style={{ '--reveal-delay': '0s' }}>
-                      Hi, I'm <span className="home-hero-name">Prabod Sandaruwan</span>
-                    </h1>
+  const videoRef = useRef(null);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.4,
+  });
+  const portraitX = useTransform(smoothProgress, [0, 0.75], ['0vw', '30vw']);
+  const portraitScale = useTransform(smoothProgress, [0, 0.75], [1, 1.32]);
 
-                    <p className="type-text home-hero-item" style={{ '--reveal-delay': '0.12s' }}>
-                        I'm a{' '}
-                        <span className="home-hero-typewriter" style={{display:'inline-block'}}>
-                            <Typewriter
-                                words={['Front-End Developer', 'BSc Undergraduate', 'React Developer']}
-                                loop={true}
-                                cursor
-                                cursorStyle="|"
-                                typeSpeed={70}
-                                deleteSpeed={50}
-                                delaySpeed={1000}
-                                cursorColor="white"
-                            />
-                        </span>
-                    </p>
+  useMotionValueEvent(smoothProgress, 'change', (latest) => {
+    const video = videoRef.current;
+    if (!video || !video.duration || Number.isNaN(video.duration) || video.seeking) return;
+    const maxTime = video.duration * 0.9;
+    video.currentTime = Math.min(maxTime, Math.max(0, latest * maxTime));
+  });
 
-                    <p className="home-hero-subtitle home-hero-item" style={{ '--reveal-delay': '0.24s' }}>
-                        I’m a Front-End Developer in training, building modern and responsive web applications while learning and growing my skills.
-                    </p>
+  return (
+    <div
+      id="editorial-shell"
+      className="editorial-shell"
+    >
+      <div className="ambient-glow" aria-hidden="true" />
+      <Hero3DBackground />
 
-                    <a
-                        className="home-hero-button home-hero-item"
-                        style={{ '--reveal-delay': '0.36s' }}
-                        aria-label="See my resume"
-                        href='https://drive.google.com/file/d/1TmLO9bC5hpCD4k7FovIjoUaFLteH45Eq/view?usp=drive_link'
-                        target="_blank"
-                    >
-                        See my resume
-                    </a>
-                </div>
+      <div className="editorial-portrait-fixed">
+        <Motion.div
+          initial={{ opacity: 0, y: 40, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          style={{ x: portraitX, scale: portraitScale, transformOrigin: 'bottom center' }}
+          className="editorial-portrait-wrap"
+        >
+          <video
+            ref={videoRef}
+            src="/videos/new-vid-scrub.webm"
+            muted
+            playsInline
+            preload="auto"
+            className="editorial-portrait-video"
+          />
+        </Motion.div>
+      </div>
 
-                <div className="home-hero-image-container home-hero-image-enter">
-                  <div className="home-hero-image-float">
-                    <img
-                      src="/profile.webp"
-                      alt="Profile photo of Prabod Sandaruwan"
-                      loading="eager"
-                      className="home-hero-img"
-                    />
-                  </div>
-                </div>
+      {/* Section 1: Full-Viewport Editorial Hero */}
+      <section id="top" className="editorial-hero">
+        <div className="editorial-corners" aria-hidden="true">
+          <span>↖</span>
+          <span>↗</span>
+        </div>
+
+        <div className="editorial-stage">
+          <Motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="editorial-hero-heading"
+          >
+            <h1 className="editorial-hero-title">DEVELOPER</h1>
+            <span className="editorial-hero-subtitle">[Prabod Sandaruwan]</span>
+          </Motion.div>
+        </div>
+
+        <div className="editorial-bottom">
+          <div className="editorial-bottom-row">
+            <Motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.35 }}
+              className="editorial-bio"
+            >
+              <span className="editorial-bio-name">(Prabod Sandaruwan)</span>
+              <p className="editorial-bio-text">
+                I transform ideas into functional, interactive 3D interfaces that resonate across platforms. My approach is detail-oriented and craft-driven.
+              </p>
+            </Motion.div>
+
+            <a href="#about" className="editorial-scroll-link">
+              <span>Scroll Down</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div className="editorial-corners" aria-hidden="true">
+            <span>↙</span>
+            <span>↘</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: Editorial About Me Preview */}
+      <section id="about" className="editorial-about-section">
+        <Motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="editorial-about-content"
+        >
+          <h2 className="editorial-about-title">A little bit about me</h2>
+
+          <div className="editorial-about-blocks">
+            <div className="editorial-about-block">
+              <p className="editorial-about-desc">
+                I’m Sandaruwan, a BSc ICT undergraduate and trainee front-end developer based in Colombo, Sri Lanka 🇱🇰. I focus on React, modern JavaScript, and building clean, minimal, and interactive web interfaces.
+              </p>
             </div>
-        </section>
-    )
+          </div>
+
+          <p className="editorial-about-closing">Let’s build something great,</p>
+
+          <div className="editorial-about-signature">
+            <img
+              src="/sign.png"
+              alt="Sandaru."
+              className="editorial-signature-img"
+            />
+          </div>
+
+          <Link to="/about" className="editorial-more-link">
+            <span>More about me &amp; tools</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </Motion.div>
+      </section>
+    </div>
+  );
 }

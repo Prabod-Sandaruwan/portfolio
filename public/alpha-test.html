@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebM Alpha Channel Diagnostic</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #14161c;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .checkerboard {
+      width: min(460px, 90vw);
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #cccccc 25%, transparent 25%),
+        linear-gradient(-45deg, #cccccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cccccc 75%),
+        linear-gradient(-45deg, transparent 75%, #cccccc 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      border: 2px solid #4b5563;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    button {
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: 1px solid #4b5563;
+      background: #1f2937;
+      color: #f9fafb;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #374151;
+    }
+    .stats {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 14px 20px;
+      min-width: 320px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="margin:0;">WebM Alpha Channel Diagnostic</h2>
+
+  <div class="checkerboard">
+    <video id="vid" src="/cinematic-portrait.webm" autoplay loop muted playsinline></video>
+  </div>
+
+  <div class="controls">
+    <button id="playBtn" type="button">Play</button>
+    <button id="pauseBtn" type="button">Pause</button>
+    <button id="sampleBtn" type="button">Sample Frame Now</button>
+  </div>
+
+  <div class="stats" id="stats">Waiting for video frame...</div>
+
+  <script>
+    const video = document.getElementById('vid');
+    const stats = document.getElementById('stats');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    function sampleFrame() {
+      if (!video.videoWidth || !video.videoHeight) return;
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const total = data.length / 4;
+      let transparent = 0;
+      let semi = 0;
+      let opaque = 0;
+
+      for (let i = 3; i < data.length; i += 4) {
+        const a = data[i];
+        if (a === 0) transparent++;
+        else if (a === 255) opaque++;
+        else semi++;
+      }
+
+      const pct = (n) => ((n / total) * 100).toFixed(2);
+      stats.innerHTML = `
+        <strong>Resolution:</strong> ${canvas.width} × ${canvas.height}<br>
+        <strong>Transparent (alpha = 0):</strong> ${pct(transparent)}%<br>
+        <strong>Semi-transparent (1–254):</strong> ${pct(semi)}%<br>
+        <strong>Fully opaque (alpha = 255):</strong> ${pct(opaque)}%
+      `;
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => video.play());
+    document.getElementById('pauseBtn').addEventListener('click', () => video.pause());
+    document.getElementById('sampleBtn').addEventListener('click', sampleFrame);
+
+    video.addEventListener('loadeddata', sampleFrame);
+    setInterval(() => {
+      if (!video.paused && !video.ended) sampleFrame();
+    }, 500);
+  </script>
+</body>
+</html>
