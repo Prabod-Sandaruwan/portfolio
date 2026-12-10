@@ -6,6 +6,14 @@ nav {
   z-index: 1;
 }
 
+.route-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #0d0d0d;
+  color: #dcecff;
+  font-family: Inter, system-ui, sans-serif;
+}
 
 #footer {
   background-color: #0E0E0E;
@@ -37,7 +45,7 @@ nav {
 .footer_logo_div a span {
   color: #ffffff;
   font-size: 60px;
-  font-family: "Inter", sans-serif;
+  font-family: Inter, system-ui, sans-serif;
 }
 
 .footer_bottom {

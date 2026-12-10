@@ -1,33 +1,71 @@
-import React from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import './App.css'
 import './pages/pages.css'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
-import About from './pages/About'
-import Work from './pages/Work'
-import Learning from './pages/Learning'
-import Connect from './pages/Connect'
-import { motion } from 'framer-motion'
 import Nav from './components/Nav'
-import CustomCursor from './components/CustomCursor'
+
+const CustomCursor = lazy(() => import('./components/CustomCursor'))
+const About = lazy(() => import('./pages/About'))
+const Work = lazy(() => import('./pages/Work'))
+const Learning = lazy(() => import('./pages/Learning'))
+const Connect = lazy(() => import('./pages/Connect'))
+
+function RouteReady({ children }) {
+  useEffect(() => {
+    window.dispatchEvent(new Event('portfolio:route-ready'))
+  }, [])
+
+  return children
+}
+
+function DeferredCursor() {
+  const [shouldLoad, setShouldLoad] = useState(false)
+
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return undefined
+
+    let idleCallback
+    const delay = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        idleCallback = window.requestIdleCallback(() => setShouldLoad(true), { timeout: 1000 })
+      } else {
+        setShouldLoad(true)
+      }
+    }, 1200)
+
+    return () => {
+      window.clearTimeout(delay)
+      if (idleCallback) window.cancelIdleCallback(idleCallback)
+    }
+  }, [])
+
+  return shouldLoad ? (
+    <Suspense fallback={null}>
+      <CustomCursor />
+    </Suspense>
+  ) : null
+}
 
 function App() {
   return (
     <BrowserRouter>
-      <CustomCursor />
-      <header>
-        <Nav />
-      </header>
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/learning" element={<Learning />} />
-          <Route path="/connect" element={<Connect />} />
-        </Routes>
-      </main>
-      <footer id='footer'>
+        <DeferredCursor />
+        <header>
+          <Nav />
+        </header>
+        <main>
+          <Suspense fallback={<div className="route-loading" role="status">Loading page...</div>}>
+            <Routes>
+              <Route path="/" element={<RouteReady><Home /></RouteReady>} />
+              <Route path="/about" element={<RouteReady><About /></RouteReady>} />
+              <Route path="/work" element={<RouteReady><Work /></RouteReady>} />
+              <Route path="/learning" element={<RouteReady><Learning /></RouteReady>} />
+              <Route path="/connect" element={<RouteReady><Connect /></RouteReady>} />
+            </Routes>
+          </Suspense>
+        </main>
+        <footer id='footer'>
        
         <div className="footer_head">
           
@@ -60,7 +98,7 @@ function App() {
           <p className="update-date">Last updated: 26 September 2026</p>
         </div>
          <img src="footer-g.svg" alt="" id="footer_img" loading="lazy" aria-hidden="true" />
-      </footer>
+        </footer>
     </BrowserRouter>
   )
 }

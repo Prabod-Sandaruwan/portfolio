@@ -10,12 +10,231 @@
   <meta name="keywords" content="Prabod Sandaruwan, Front-End Developer, React, JavaScript, portfolio, web developer" />
   <meta name="robots" content="index, follow" />
   <title>Prabod Sandaruwan — Front-End Developer | Portfolio</title>
+  <style>
+    html,
+    body,
+    #root {
+      min-height: 100%;
+      margin: 0;
+      background: #10131a;
+    }
+
+    #boot-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #10131a;
+      color: #e1e2ec;
+      font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      opacity: 1;
+      transition: opacity 450ms ease;
+    }
+
+    #boot-loader.boot-loader--exiting {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .boot-loader__glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(77, 142, 255, 0.16), rgba(223, 116, 18, 0.08) 38%, transparent 70%);
+    }
+
+    .boot-loader__content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      width: min(320px, calc(100vw - 48px));
+    }
+
+    .boot-loader__stage {
+      position: relative;
+      display: grid;
+      width: 192px;
+      height: 192px;
+      place-items: center;
+      perspective: 900px;
+    }
+
+    .boot-loader__ring {
+      position: absolute;
+      border: 1px solid;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+    }
+
+    .boot-loader__ring span {
+      position: absolute;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    .boot-loader__ring--outer {
+      width: 176px;
+      height: 176px;
+      border-color: rgba(223, 116, 18, 0.4);
+      animation: boot-ring-outer 7.5s linear infinite;
+    }
+
+    .boot-loader__ring--outer span {
+      top: -5px;
+      background: #ffb786;
+    }
+
+    .boot-loader__ring--inner {
+      width: 128px;
+      height: 128px;
+      border-color: rgba(173, 198, 255, 0.5);
+      animation: boot-ring-inner 5.5s linear infinite;
+    }
+
+    .boot-loader__ring--inner span {
+      bottom: -5px;
+      background: #4d8eff;
+    }
+
+    .boot-loader__cube {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      transform-style: preserve-3d;
+      animation: boot-cube 7s linear infinite;
+    }
+
+    .boot-loader__face {
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid rgba(77, 142, 255, 0.7);
+      background: rgba(77, 142, 255, 0.1);
+    }
+
+    .boot-loader__face--front { transform: translateZ(28px); }
+    .boot-loader__face--back { transform: rotateY(180deg) translateZ(28px); }
+    .boot-loader__face--right { transform: rotateY(90deg) translateZ(28px); }
+    .boot-loader__face--left { transform: rotateY(-90deg) translateZ(28px); }
+    .boot-loader__face--top { transform: rotateX(90deg) translateZ(28px); }
+    .boot-loader__face--bottom { transform: rotateX(-90deg) translateZ(28px); }
+
+    .boot-loader__greeting {
+      min-height: 42px;
+      margin: 0;
+      font-size: clamp(24px, 7vw, 32px);
+      font-weight: 600;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(77, 142, 255, 0.5), 0 0 40px rgba(223, 116, 18, 0.22);
+    }
+
+    .boot-loader__details {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .boot-loader__brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .boot-loader__monogram {
+      padding: 4px 10px;
+      border: 1px solid rgba(194, 198, 214, 0.6);
+      border-radius: 6px;
+      background: #1d2027;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .boot-loader__progress {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      gap: 6px;
+      color: #c2c6d6;
+      font-size: 13px;
+    }
+
+    .boot-loader__track {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #272a31;
+    }
+
+    .boot-loader__bar {
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: #4d8eff;
+      transition: width 180ms ease-out;
+    }
+
+    .boot-loader__readout {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .boot-loader__greeting {
+      min-height: 42px;
+      margin: 0;
+      font-size: clamp(24px, 7vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(77, 142, 255, 0.5), 0 0 40px rgba(223, 116, 18, 0.22);
+      transition: opacity 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+      will-change: opacity, transform, filter, letter-spacing;
+    }
+
+    .boot-loader__greeting--decoding {
+      letter-spacing: 0.14em;
+      filter: drop-shadow(2px 0 0 rgba(77, 142, 255, 0.65)) drop-shadow(-2px 0 0 rgba(223, 116, 18, 0.55));
+      transform: scale(1.03);
+    }
+
+    .boot-loader__greeting--locked {
+      letter-spacing: -0.01em;
+      filter: none;
+      transform: scale(1);
+    }
+
+    @keyframes boot-cube {
+      from { transform: rotateX(22deg) rotateY(0deg) rotateZ(0deg); }
+      to { transform: rotateX(382deg) rotateY(360deg) rotateZ(180deg); }
+    }
+
+    @keyframes boot-ring-inner {
+      from { transform: rotateX(68deg) rotateY(-22deg) rotateZ(0deg); }
+      to { transform: rotateX(68deg) rotateY(-22deg) rotateZ(360deg); }
+    }
+
+    @keyframes boot-ring-outer {
+      from { transform: rotateX(-58deg) rotateY(32deg) rotateZ(360deg); }
+      to { transform: rotateX(-58deg) rotateY(32deg) rotateZ(0deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #boot-loader * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
   <link rel="canonical" href="https://www.prabodsandaruwan.dev/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-    rel="stylesheet">
   <!-- Preload hero/profile image to improve Largest Contentful Paint -->
   <link rel="preload" as="image" href="/profile.webp">
   <!-- Open Graph / Facebook -->
@@ -46,7 +265,211 @@
 </head>
 
 <body>
+  <div id="boot-loader" role="status" aria-label="Loading portfolio">
+    <div class="boot-loader__glow" aria-hidden="true"></div>
+    <div class="boot-loader__content">
+      <div class="boot-loader__stage" aria-hidden="true">
+        <div class="boot-loader__ring boot-loader__ring--outer"><span></span></div>
+        <div class="boot-loader__ring boot-loader__ring--inner"><span></span></div>
+        <div class="boot-loader__cube">
+          <span class="boot-loader__face boot-loader__face--front"></span>
+          <span class="boot-loader__face boot-loader__face--back"></span>
+          <span class="boot-loader__face boot-loader__face--right"></span>
+          <span class="boot-loader__face boot-loader__face--left"></span>
+          <span class="boot-loader__face boot-loader__face--top"></span>
+          <span class="boot-loader__face boot-loader__face--bottom"></span>
+        </div>
+      </div>
+      <p class="boot-loader__greeting boot-loader__greeting--locked" aria-live="off">ආයුබෝවන්</p>
+      <div class="boot-loader__details">
+        <div class="boot-loader__brand">
+          <span class="boot-loader__monogram">[PS]</span>
+          <span>Prabod Sandaruwan</span>
+        </div>
+        <div class="boot-loader__progress" role="progressbar" aria-label="Loading site resources" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="boot-loader__track"><div id="boot-progress-bar" class="boot-loader__bar"></div></div>
+          <div class="boot-loader__readout">
+            <span id="boot-progress-status">Preparing site...</span>
+            <span id="boot-progress-value">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="root"></div>
+  <script>
+    (() => {
+      const loader = document.getElementById('boot-loader');
+      const progressbar = loader.querySelector('[role="progressbar"]');
+      const progressBar = document.getElementById('boot-progress-bar');
+      const progressValue = document.getElementById('boot-progress-value');
+      const progressStatus = document.getElementById('boot-progress-status');
+      const greeting = loader.querySelector('.boot-loader__greeting');
+      const startTime = performance.now();
+      const minimumDisplayTime = 500;
+      const progressCeiling = 90 + Math.floor(Math.random() * 7);
+      const greetings = ['ආයුබෝවන්', 'Welcome', 'Bienvenido'];
+      const glyphs = ['░', '▒', '▓', '◊', '∆', '⟁', '0', '1', 'X', 'Z'];
+      const loadingMessages = {
+        preparing: ['Preparing your site...', 'Getting things ready...', 'Setting up your page...'],
+        loading: ['Loading site assets...', 'Putting everything together...', 'Getting things ready...'],
+        finishing: ['Almost ready...', 'Finishing the last checks...', 'Waiting for final resources...'],
+      };
+      let routeReady = false;
+      let documentReady = document.readyState === 'complete';
+      let fontsReady = !document.fonts;
+      let imageCount = 0;
+      let loadedImages = 0;
+      let failedImages = 0;
+      let isFinishing = false;
+      let visualProgress = 0;
+      let messageIndex = 0;
+      let greetingIndex = 0;
+      let progressTimer;
+      let messageTimer;
+      let scrambleTimer;
+
+      const splitGraphemes = (text) => {
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+          return Array.from(segmenter.segment(text), (segment) => segment.segment);
+        }
+        return Array.from(text);
+      };
+
+      const showProgress = (progress) => {
+        progressBar.style.width = `${progress}%`;
+        progressValue.textContent = `${progress}%`;
+        progressbar.setAttribute('aria-valuenow', String(progress));
+      };
+
+      const advanceProgress = () => {
+        if (isFinishing || visualProgress >= progressCeiling) return;
+        visualProgress = Math.min(progressCeiling, visualProgress + 2 + Math.floor(Math.random() * 3));
+        showProgress(visualProgress);
+        progressTimer = window.setTimeout(advanceProgress, 240 + Math.floor(Math.random() * 160));
+      };
+
+      const updateLoadingMessage = () => {
+        if (isFinishing) return;
+        const messages = visualProgress >= 75
+          ? loadingMessages.finishing
+          : visualProgress >= 35
+            ? loadingMessages.loading
+            : loadingMessages.preparing;
+        progressStatus.textContent = messages[messageIndex % messages.length];
+        messageIndex += 1;
+        messageTimer = window.setTimeout(updateLoadingMessage, 2600 + Math.floor(Math.random() * 900));
+      };
+
+      const decodeGreeting = (target) => {
+        if (scrambleTimer) window.clearInterval(scrambleTimer);
+        const characters = splitGraphemes(target);
+        const totalFrames = characters.length * 2 + 4;
+        let frame = 0;
+        greeting.classList.remove('boot-loader__greeting--locked');
+        greeting.classList.add('boot-loader__greeting--decoding');
+
+        scrambleTimer = window.setInterval(() => {
+          const resolvedCount = Math.floor(frame / 2);
+          greeting.textContent = characters.map((character, index) => (
+            index < resolvedCount ? character : glyphs[Math.floor(Math.random() * glyphs.length)]
+          )).join('');
+          frame += 1;
+
+          if (frame > totalFrames) {
+            window.clearInterval(scrambleTimer);
+            greeting.textContent = target;
+            greeting.classList.remove('boot-loader__greeting--decoding');
+            greeting.classList.add('boot-loader__greeting--locked');
+          }
+        }, 30);
+      };
+
+      const changeGreeting = () => {
+        greetingIndex = (greetingIndex + 1) % greetings.length;
+        decodeGreeting(greetings[greetingIndex]);
+      };
+
+      progressTimer = window.setTimeout(advanceProgress, 180);
+      messageTimer = window.setTimeout(updateLoadingMessage, 1200);
+      const greetingTimer = window.setInterval(changeGreeting, 1800);
+
+      const finish = () => {
+        if (isFinishing || !routeReady || !documentReady || !fontsReady || loadedImages !== imageCount) return;
+        isFinishing = true;
+        window.clearTimeout(progressTimer);
+        window.clearTimeout(messageTimer);
+        window.clearInterval(greetingTimer);
+        window.clearInterval(scrambleTimer);
+        greeting.textContent = greetings[greetingIndex];
+        greeting.classList.remove('boot-loader__greeting--decoding');
+        greeting.classList.add('boot-loader__greeting--locked');
+        showProgress(100);
+        progressStatus.textContent = failedImages ? 'Ready (some assets unavailable)' : 'Ready';
+
+        const delay = Math.max(0, minimumDisplayTime - (performance.now() - startTime));
+        window.setTimeout(() => {
+          loader.classList.add('boot-loader--exiting');
+          window.setTimeout(() => loader.remove(), 450);
+        }, delay + 250);
+      };
+
+      const updateProgress = () => {
+        if (!routeReady) return;
+        finish();
+      };
+
+      const trackImage = (image) => {
+        let isSettled = false;
+
+        const settle = (failed) => {
+          if (isSettled) return;
+          isSettled = true;
+          loadedImages += 1;
+          if (failed) {
+            failedImages += 1;
+            console.error(`Image failed to load: ${image.currentSrc || image.src}`);
+          }
+          updateProgress();
+        };
+
+        if (image.complete) {
+          settle(image.naturalWidth === 0);
+          return;
+        }
+
+        image.addEventListener('load', () => settle(false), { once: true });
+        image.addEventListener('error', () => settle(true), { once: true });
+      };
+
+      const onRouteReady = () => {
+        if (routeReady) return;
+        routeReady = true;
+        const images = Array.from(document.querySelectorAll('img')).filter(
+          (image) => (image.loading !== 'lazy' || image.currentSrc) && (image.currentSrc || image.src),
+        );
+        imageCount = images.length;
+        images.forEach(trackImage);
+        updateProgress();
+      };
+
+      window.addEventListener('portfolio:route-ready', onRouteReady);
+      window.addEventListener('load', () => {
+        documentReady = true;
+        updateProgress();
+      }, { once: true });
+
+      if (document.fonts) {
+        document.fonts.ready.then(() => {
+          fontsReady = true;
+          updateProgress();
+        });
+      }
+
+      if (documentReady) updateProgress();
+    })();
+  </script>
   <script type="module" src="/src/main.jsx"></script>
   <!-- Structured data: update 'url' and social links to your real values -->
   <script type="application/ld+json">
