@@ -1,46 +1,47 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion as Motion } from 'framer-motion';
 import Hero3DBackground from '../components/Hero3DBackground';
 import './About.css';
 
 const FRONTEND_ITEMS = [
-  { name: 'React', icon: 'hub', accent: 'text-blue' },
-  { name: 'Qt', icon: 'widgets', accent: 'text-ice' },
-  { name: 'PHP', icon: 'php', accent: 'text-ice' },
-  { name: 'MySQL', icon: 'database', accent: 'text-blue' },
-  { name: 'OpenCV', icon: 'visibility', accent: 'text-blue' },
-  { name: 'MariaDB', icon: 'storage', accent: 'text-amber' },
-  { name: 'Markdown', icon: 'article', accent: 'text-muted' },
-  { name: 'Matplotlib', icon: 'monitoring', accent: 'text-amber' },
-  { name: 'JavaScript', icon: 'javascript', accent: 'text-amber' },
-  { name: 'HTML5', icon: 'html', accent: 'text-orange' },
-  { name: 'Flask', icon: 'science', accent: 'text-muted' },
-  { name: 'CSS3', icon: 'css', accent: 'text-blue' },
-  { name: 'Framer Motion', icon: 'animation', accent: 'text-ice' },
-  { name: 'C', icon: 'code', accent: 'text-muted' },
-  { name: 'Bootstrap', icon: 'grid_view', accent: 'text-ice' },
-  { name: 'React Router', icon: 'alt_route', accent: 'text-amber' },
-  { name: 'Next.js', icon: 'bolt', accent: 'text-bright' },
+  { name: 'React', icon: '/react-original.svg' },
+  { name: 'Qt', icon: '/qt-original.svg' },
+  { name: 'PHP', icon: '/php-original.svg' },
+  { name: 'MySQL', icon: '/mysql-original.svg' },
+  { name: 'OpenCV', icon: '/opencv-original.svg' },
+  { name: 'MariaDB', icon: '/mariadb-original.svg' },
+  { name: 'Markdown', icon: '/markdown-original.svg' },
+  { name: 'Matplotlib', icon: '/matplotlib-original.svg' },
+  { name: 'JavaScript', icon: '/javascript-original.svg' },
+  { name: 'HTML5', icon: '/html5-original.svg' },
+  { name: 'Flask', icon: '/flask-original.svg' },
+  { name: 'CSS3', icon: '/css3-original.svg' },
+  { name: 'Framer Motion', icon: '/framermotion-original.svg' },
+  { name: 'C', icon: '/c-original.svg' },
+  { name: 'Bootstrap', icon: '/bootstrap-original.svg' },
+  { name: 'React Router', icon: '/react-router.svg' },
+  { name: 'Next.js', icon: '/next.svg' },
 ];
 
 const DEVTOOL_ITEMS = [
-  { name: 'Vite', icon: 'electric_bolt', accent: 'text-amber' },
-  { name: 'VS Code', icon: 'terminal', accent: 'text-blue' },
-  { name: 'Ubuntu', icon: 'dns', accent: 'text-orange' },
-  { name: 'Postman', icon: 'send', accent: 'text-orange' },
-  { name: 'npm', icon: 'inventory_2', accent: 'text-amber' },
-  { name: 'Netlify', icon: 'cloud_upload', accent: 'text-blue' },
-  { name: 'Jupyter', icon: 'analytics', accent: 'text-amber' },
-  { name: 'Google Colab', icon: 'functions', accent: 'text-amber' },
-  { name: 'GitHub', icon: 'commit', accent: 'text-bright' },
-  { name: 'Firefox', icon: 'public', accent: 'text-orange' },
-  { name: 'Figma', icon: 'design_services', accent: 'text-amber' },
-  { name: 'Devicon', icon: 'deployed_code', accent: 'text-ice' },
-  { name: 'Anaconda', icon: 'psychology', accent: 'text-ice' },
-  { name: 'Codex', icon: 'auto_awesome', accent: 'text-ice' },
-  { name: 'GitHub Copilot', icon: 'smart_toy', accent: 'text-ice' },
-  { name: 'IntelliJ IDEA', icon: 'integration_instructions', accent: 'text-blue' },
-  { name: 'Packet Tracer', icon: 'lan', accent: 'text-blue' },
+  { name: 'Vite', icon: '/vitejs-original.svg' },
+  { name: 'VS Code', icon: '/vscode-original.svg' },
+  { name: 'Ubuntu', icon: '/ubuntu-original.svg' },
+  { name: 'Postman', icon: '/postman-original.svg' },
+  { name: 'npm', icon: '/npm-original.svg' },
+  { name: 'Netlify', icon: '/netlify-original.svg' },
+  { name: 'Jupyter', icon: '/jupyter-original.svg' },
+  { name: 'Google Colab', icon: '/googlecolab-original.svg' },
+  { name: 'GitHub', icon: '/github-original.svg' },
+  { name: 'Firefox', icon: '/firefox-original.svg' },
+  { name: 'Figma', icon: '/figma-original.svg' },
+  { name: 'Devicon', icon: '/devicon-original.svg' },
+  { name: 'Anaconda', icon: '/anaconda-original.svg' },
+  { name: 'Codex', icon: '/codex.png' },
+  { name: 'GitHub Copilot', icon: '/copilot.png' },
+  { name: 'IntelliJ IDEA', icon: '/intelij.svg' },
+  { name: 'Packet Tracer', icon: '/packet-tracer.svg' },
 ];
 
 function handleCardPointerMove(e) {
@@ -143,10 +144,10 @@ export default function About() {
                   <img src="/sign.png" alt="Sandaru" className="about-sign-img" />
                 </div>
 
-                <a href="mailto:sandaruwanhapudeniya@gmail.com" className="about-contact-btn">
+                <Link to="/connect" className="about-contact-btn">
                   <span className="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
                   <span>Get in touch</span>
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -173,9 +174,7 @@ export default function About() {
                 <div className="marquee-track-left">
                   {frontendTrack.map((item, idx) => (
                     <div key={`fe-${item.name}-${idx}`} className="marquee-pill">
-                      <span className={`material-symbols-outlined marquee-pill-icon ${item.accent}`} aria-hidden="true">
-                        {item.icon}
-                      </span>
+                      <img className="marquee-pill-icon" src={item.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                       <span className="marquee-pill-name">{item.name}</span>
                     </div>
                   ))}
@@ -192,9 +191,7 @@ export default function About() {
                 <div className="marquee-track-right">
                   {devtoolTrack.map((item, idx) => (
                     <div key={`dt-${item.name}-${idx}`} className="marquee-pill">
-                      <span className={`material-symbols-outlined marquee-pill-icon ${item.accent}`} aria-hidden="true">
-                        {item.icon}
-                      </span>
+                      <img className="marquee-pill-icon" src={item.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                       <span className="marquee-pill-name">{item.name}</span>
                     </div>
                   ))}
