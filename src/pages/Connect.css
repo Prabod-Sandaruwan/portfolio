@@ -216,11 +216,16 @@
   .connect_elsewhere { max-width: 590px; }
   .connect_intro h1 { font-size: clamp(2.35rem, 10vw, 3.5rem); }
   .connect_meta { margin-bottom: 18px; }
+  .connect_primary,
+  .connect_elsewhere { min-width: 0; }
 }
 
 @media (max-width: 480px) {
   .connect_container { padding: 92px 16px 42px; }
-  .connect_meta { align-items: flex-start; font-size: 10px; }
+  .connect_meta { align-items: flex-start; flex-wrap: wrap; font-size: 10px; }
+  .connect_local-time { margin-left: auto; }
+  .connect_email-row { align-items: flex-start; flex-wrap: wrap; }
+  .connect_email { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
   .connect_form-card { padding: 17px; border-radius: 16px; }
   .form_card-heading { align-items: flex-start; }
   .form_card-heading > span { max-width: 125px; }

@@ -202,7 +202,8 @@
 
 @media (max-width: 560px) {
   .learning_inner { padding: 92px 16px 48px; }
-  .learning_meta { align-items: flex-start; font-size: 10px; }
+  .learning_meta { align-items: flex-start; flex-wrap: wrap; font-size: 10px; }
+  .learning_location { font-size: 10px; }
   .learning_intro h1 { font-size: clamp(2.4rem, 10vw, 3.5rem); }
   .education_grid { grid-template-columns: minmax(0, 1fr); }
   .education_card { min-height: 140px; padding: 16px; gap: 14px; }
@@ -213,6 +214,8 @@
   .timeline_card { min-height: 0; padding: 17px 16px; }
   .timeline_icon { left: -2px !important; width: 42px; height: 42px; }
   .timeline::before { left: 19px; }
+  .education_text,
+  .experience_text { overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {

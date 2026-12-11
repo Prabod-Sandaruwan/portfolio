@@ -67,5 +67,8 @@
   .work_page .projects_container_sub { font-size: 13px; padding-bottom: 18px; }
   .work_page .project_container { padding: 15px; }
   .work_page .project_title { font-size: 19px; }
+  .work_page .project_description { overflow-wrap: anywhere; }
+  .work_page .project_tech_list { flex-wrap: wrap; }
+  .work_page .project_actions { flex-wrap: wrap; }
   .work_page .events_list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }

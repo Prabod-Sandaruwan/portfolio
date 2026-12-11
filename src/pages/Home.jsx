@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion as Motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
 import Hero3DBackground from '../components/LazyHero3DBackground';
@@ -7,6 +7,7 @@ import './Home.css';
 
 export default function Home() {
   const videoRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 600px)').matches);
   const navigate = useNavigate();
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -24,6 +25,13 @@ export default function Home() {
     video.currentTime = Math.min(maxTime, Math.max(0, latest * maxTime));
   });
 
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 600px)');
+    const updateViewport = (event) => setIsMobile(event.matches);
+    media.addEventListener('change', updateViewport);
+    return () => media.removeEventListener('change', updateViewport);
+  }, []);
+
   return (
     <div
       id="editorial-shell"
@@ -31,25 +39,6 @@ export default function Home() {
     >
       <div className="ambient-glow" aria-hidden="true" />
       <Hero3DBackground />
-
-      <div className="editorial-portrait-fixed">
-        <Motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          style={{ x: portraitX, scale: portraitScale, transformOrigin: 'bottom center' }}
-          className="editorial-portrait-wrap"
-        >
-          <video
-            ref={videoRef}
-            src="/videos/new-vid-scrub.webm"
-            muted
-            playsInline
-            preload="auto"
-            className="editorial-portrait-video"
-          />
-        </Motion.div>
-      </div>
 
       {/* Section 1: Full-Viewport Editorial Hero */}
       <section id="top" className="editorial-hero">
@@ -67,6 +56,33 @@ export default function Home() {
           >
             <h1 className="editorial-hero-title">DEVELOPER</h1>
             <span className="editorial-hero-subtitle">[Prabod Sandaruwan]</span>
+          </Motion.div>
+        </div>
+
+        <div className="editorial-portrait-fixed">
+          <Motion.div
+            initial={{ opacity: 0, y: 40, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            style={{ x: portraitX, scale: portraitScale, transformOrigin: 'bottom center' }}
+            className="editorial-portrait-wrap"
+          >
+            {isMobile ? (
+              <img
+                src="/mid.webp"
+                alt="Portrait of Prabod Sandaruwan"
+                className="editorial-portrait-mobile-image"
+              />
+            ) : (
+              <video
+                ref={videoRef}
+                src="/videos/new-vid-scrub.webm"
+                muted
+                playsInline
+                preload="auto"
+                className="editorial-portrait-video"
+              />
+            )}
           </Motion.div>
         </div>
 

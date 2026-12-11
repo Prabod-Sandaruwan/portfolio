@@ -17,15 +17,6 @@ body {
   box-sizing: border-box;
 }
 
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  box-sizing: border-box;
-  z-index: 1;
-}
-
 .route-error {
   display: grid;
   min-height: 40vh;

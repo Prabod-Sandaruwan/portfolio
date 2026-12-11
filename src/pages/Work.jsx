@@ -15,6 +15,22 @@ const headerVariant = { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 
 function Work() {
   const projects = [
     {
+      id: 'serviceflow-erp',
+      status: 'GitHub',
+      title: 'ServiceFlow ERP',
+      description:
+        'An enterprise project and service operations platform for consultancies. It brings lead-to-cash workflows, project and milestone governance, invoicing, receivables, and executive analytics together with role-based access controls and immutable audit logs.',
+      Url: 'https://github.com/Prabod-Sandaruwan/serviceflow-erp',
+      live: 'https://github.com/Prabod-Sandaruwan/serviceflow-erp',
+      image: '/flow.webp',
+      tech: [
+        { img: 'javascript-original.svg', name: 'TypeScript' },
+        { img: 'react-original.svg', name: 'React 19' },
+        { img: 'javascript-original.svg', name: 'Express 5' },
+        { img: 'mysql-original.svg', name: 'Prisma 7 · MySQL 8' },
+      ],
+    },
+    {
       id: 'road-crack-01',
       status: 'need clone',
       title: 'Image Processing-Based Road Crack Detection System',
