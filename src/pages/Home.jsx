@@ -1,11 +1,13 @@
 import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion as Motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
 import Hero3DBackground from '../components/Hero3DBackground';
+import SpecularButton from '../components/SpecularButton';
 import './Home.css';
 
 export default function Home() {
   const videoRef = useRef(null);
+  const navigate = useNavigate();
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 120,
@@ -124,10 +126,22 @@ export default function Home() {
             />
           </div>
 
-          <Link to="/about" className="editorial-more-link">
+          <SpecularButton
+            className="home-about-button"
+            size="md"
+            radius={14}
+            tint="#ffffff"
+            tintOpacity={0.08}
+            blur={8}
+            textColor="#e1e2ec"
+            lineColor="#adc6ff"
+            baseColor="#596578"
+            followMouse
+            onClick={() => navigate('/about')}
+          >
             <span>More about me &amp; tools</span>
             <span aria-hidden="true">→</span>
-          </Link>
+          </SpecularButton>
         </Motion.div>
       </section>
     </div>
