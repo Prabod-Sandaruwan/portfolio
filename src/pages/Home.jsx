@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion as Motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
-import Hero3DBackground from '../components/Hero3DBackground';
+import Hero3DBackground from '../components/LazyHero3DBackground';
 import SpecularButton from '../components/SpecularButton';
 import './Home.css';
 

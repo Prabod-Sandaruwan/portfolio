@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpRightFromSquare, faCheck, faCopy, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import Hero3DBackground from '../components/Hero3DBackground';
+import Hero3DBackground from '../components/LazyHero3DBackground';
 import './Connect.css';
 
 const EMAIL = 'sandaruwanhapudeniya@gmail.com';
@@ -68,7 +68,7 @@ export default function Connect() {
   const [localTime, setLocalTime] = useState(getColomboTime);
 
   useEffect(() => {
-    loadEmailJs().catch(() => {});
+    loadEmailJs().catch(() => undefined);
     const timer = window.setInterval(() => setLocalTime(getColomboTime()), 30_000);
     return () => {
       window.clearInterval(timer);

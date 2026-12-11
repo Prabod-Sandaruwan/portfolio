@@ -1,27 +1,49 @@
 .about-shell {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   min-height: 100vh;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-anchor: none;
   display: flex;
   flex-direction: column;
-  background: #10131a;
+  background: transparent;
   color: #e1e2ec;
 }
 
-.about-ambient-glow {
+.about-background {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #10131a;
+}
+
+.about-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
   background:
-    radial-gradient(circle at 68% 24%, rgba(223, 116, 18, 0.2) 0%, rgba(77, 142, 255, 0.08) 38%, rgba(16, 19, 26, 0) 70%),
-    radial-gradient(circle at 18% 76%, rgba(77, 142, 255, 0.14) 0%, rgba(16, 19, 26, 0) 55%);
+    radial-gradient(ellipse at 72% 18%, rgba(223, 116, 18, 0.17), transparent 40%),
+    radial-gradient(ellipse at 18% 68%, rgba(77, 142, 255, 0.18), transparent 52%),
+    linear-gradient(180deg, rgba(16, 19, 26, 0.06), rgba(16, 19, 26, 0.24));
+}
+
+.about-background #hero-3d-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .about-main {
   position: relative;
-  z-index: 10;
+  z-index: 1;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -31,7 +53,7 @@
   width: 100%;
   max-width: 1152px;
   margin: 0 auto;
-  padding: 112px 32px 64px;
+  padding: 82px 32px 64px;
   box-sizing: border-box;
 }
 
@@ -52,6 +74,31 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.about-right-spacer {
+  display: none;
+}
+
+.about-profile-image {
+  display: block;
+  width: min(100%, 440px);
+  max-height: 680px;
+  margin: 8px auto 0;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.34));
+}
+
+@media (min-width: 1024px) {
+  .about-right-spacer {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    min-width: 0;
+    min-height: 620px;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .about-header {

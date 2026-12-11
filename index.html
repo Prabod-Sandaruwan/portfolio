@@ -3,6 +3,11 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Stop the browser restoring a stale scroll position before React mounts.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090b10" />
   <meta name="author" content="Prabod Sandaruwan" />
@@ -307,6 +312,7 @@
       const greeting = loader.querySelector('.boot-loader__greeting');
       const startTime = performance.now();
       const minimumDisplayTime = 500;
+      const maximumDisplayTime = 8000;
       const progressCeiling = 90 + Math.floor(Math.random() * 7);
       const greetings = ['ආයුබෝවන්', 'Welcome', 'Bienvenido'];
       const glyphs = ['░', '▒', '▓', '◊', '∆', '⟁', '0', '1', 'X', 'Z'];
@@ -395,8 +401,8 @@
       messageTimer = window.setTimeout(updateLoadingMessage, 1200);
       const greetingTimer = window.setInterval(changeGreeting, 1800);
 
-      const finish = () => {
-        if (isFinishing || !routeReady || !documentReady || !fontsReady || loadedImages !== imageCount) return;
+      const finish = (force = false) => {
+        if (isFinishing || (!force && (!routeReady || !documentReady || !fontsReady || loadedImages !== imageCount))) return;
         isFinishing = true;
         window.clearTimeout(progressTimer);
         window.clearTimeout(messageTimer);
@@ -406,7 +412,9 @@
         greeting.classList.remove('boot-loader__greeting--decoding');
         greeting.classList.add('boot-loader__greeting--locked');
         showProgress(100);
-        progressStatus.textContent = failedImages ? 'Ready (some assets unavailable)' : 'Ready';
+        progressStatus.textContent = force
+          ? 'Opening portfolio...'
+          : failedImages ? 'Ready (some assets unavailable)' : 'Ready';
 
         const delay = Math.max(0, minimumDisplayTime - (performance.now() - startTime));
         window.setTimeout(() => {
@@ -419,6 +427,8 @@
         if (!routeReady) return;
         finish();
       };
+
+      window.setTimeout(() => finish(true), maximumDisplayTime);
 
       const trackImage = (image) => {
         let isSettled = false;

@@ -1,0 +1,46 @@
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --spotlight-x: -1000px;
+  --spotlight-y: -1000px;
+}
+
+.spotlight-card::before,
+.spotlight-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.spotlight-card::before {
+  background: radial-gradient(240px circle at var(--spotlight-x) var(--spotlight-y), var(--spotlight-color), transparent 72%);
+}
+
+.spotlight-card::after {
+  border: 1px solid transparent;
+  background: radial-gradient(240px circle at var(--spotlight-x) var(--spotlight-y), rgba(173, 198, 255, 0.38), transparent 72%) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:hover::after { opacity: 1; }
+
+.spotlight-card__content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before,
+  .spotlight-card::after { transition: none; }
+}

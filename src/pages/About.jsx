@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion as Motion } from 'framer-motion';
-import Hero3DBackground from '../components/Hero3DBackground';
+import Hero3DBackground from '../components/LazyHero3DBackground';
 import './About.css';
 
 const FRONTEND_ITEMS = [
@@ -65,32 +64,32 @@ export default function About() {
   const frontendTrack = [...FRONTEND_ITEMS, ...FRONTEND_ITEMS];
   const devtoolTrack = [...DEVTOOL_ITEMS, ...DEVTOOL_ITEMS];
 
-  return (
-    <div id="about-shell" className="about-shell">
-      <div className="about-ambient-glow" aria-hidden="true" />
-      <Hero3DBackground />
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, []);
 
+  return (
+    <>
+      <div className="about-background" aria-hidden="true">
+        <div className="about-ambient-glow" />
+        <Hero3DBackground />
+      </div>
+      <div id="about-shell" className="about-shell">
       <main className="about-main">
         {/* Section 1: A Little Bit About Me */}
         <section id="about" className="about-hero-section">
           <div className="about-grid">
             <div className="about-left-col">
-              <Motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}
-                className="about-header"
-              >
+              <div className="about-header">
                 <h1 className="about-title">
                   A little bit <span>about me</span>
                 </h1>
                 <p className="about-subtitle">Who I am and what I do.</p>
-              </Motion.div>
+              </div>
 
-              <Motion.article
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.09, ease: [0.2, 0, 0, 1] }}
+              <article
                 className="story-card-3d"
                 onPointerMove={handleCardPointerMove}
                 onPointerLeave={handleCardPointerLeave}
@@ -102,12 +101,9 @@ export default function About() {
                 <p className="story-card-body">
                   I&apos;m Sandaruwan, a BSc ICT undergraduate based in Colombo, Sri Lanka, focused on React and modern front-end development. I&apos;m passionate about building clean, minimal, and user-friendly interfaces while continuously improving my technical and design skills.
                 </p>
-              </Motion.article>
+              </article>
 
-              <Motion.article
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.18, ease: [0.2, 0, 0, 1] }}
+              <article
                 className="story-card-3d"
                 onPointerMove={handleCardPointerMove}
                 onPointerLeave={handleCardPointerLeave}
@@ -119,12 +115,9 @@ export default function About() {
                 <p className="story-card-body">
                   I&apos;m a trainee developer and BSc ICT student based in Colombo, Sri Lanka. During my incubation period, I worked on an e-signature platform while strengthening my skills in React, JavaScript (ES6+), and CSS. I&apos;ve built personal projects including a full-stack expense tracker, mini inventory system, weather app, and recipe book. I also have a foundation in C++ and Qt. I focus on writing clean, maintainable code and building simple, user-friendly interfaces.
                 </p>
-              </Motion.article>
+              </article>
 
-              <Motion.article
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.27, ease: [0.2, 0, 0, 1] }}
+              <article
                 className="story-card-3d"
                 onPointerMove={handleCardPointerMove}
                 onPointerLeave={handleCardPointerLeave}
@@ -136,7 +129,7 @@ export default function About() {
                 <p className="story-card-body">
                   Although I&apos;m still learning and growing as a front-end developer, my personal projects have given me hands-on experience in building clean and user-friendly interfaces. This journey has helped me develop a strong sense of design and attention to detail, enabling me to create web applications that are both functional and visually appealing.
                 </p>
-              </Motion.article>
+              </article>
 
               <div id="contact" className="about-cta-row">
                 <div className="about-signature-wrap">
@@ -151,7 +144,11 @@ export default function About() {
               </div>
             </div>
 
-            <div className="about-right-spacer" aria-hidden="true" />
+            <div
+              className="about-right-spacer"
+            >
+              <img src="/mid.webp" alt="" className="about-profile-image" />
+            </div>
           </div>
         </section>
 
@@ -201,6 +198,7 @@ export default function About() {
           </div>
         </section>
       </main>
-    </div>
+      </div>
+    </>
   );
 }

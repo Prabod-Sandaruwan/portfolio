@@ -2,6 +2,8 @@ import React from 'react'
 import Project from "../components/Project"
 import EventCard from "../components/EventCard"
 import { motion } from 'framer-motion'
+import LazyHero3DBackground from '../components/LazyHero3DBackground'
+import './Work.css'
 
 const eventsContainer = {
   hidden: { opacity: 0 },
@@ -136,12 +138,15 @@ function Work() {
   ]
 
   return (
-    <div className='work_container'>
-      <img src="head-g.svg" alt="" className='work_gradient' loading="lazy" aria-hidden="true" />
+    <section className="work_page" aria-label="Projects and events">
+      <LazyHero3DBackground />
+      <div className="work_ambient" aria-hidden="true" />
+      <div className="work_inner">
       <div className="projects_container">
         <div className="projects_container_head">
-          <p className="projects_container_title">Projects</p>
-          <p className="projects_container_sub">Projects and ideas I’ve worked on</p>
+          <span className="work_kicker">Selected work</span>
+          <h1 className="projects_container_title">Projects I&apos;ve <span>built.</span></h1>
+          <p className="projects_container_sub">A collection of applications, experiments, and ideas brought to life.</p>
         </div>
         <div className="projects_container_body">
           {projects.map((p) => (
@@ -151,8 +156,9 @@ function Work() {
       </div>
       <div className="events">
         <motion.div className="events_head" variants={headerVariant} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
-          <p  className="projects_container_title">Events</p>
-          <p id='p_container' className="projects_container_sub">Workshops and meetups I’ve attended</p>
+          <span className="work_kicker">Beyond the screen</span>
+          <h2 className="projects_container_title">Events &amp; <span>community.</span></h2>
+          <p id='p_container' className="projects_container_sub">Workshops, meetups, and experiences that shaped how I learn and collaborate.</p>
         </motion.div>
         <motion.div className="events_list" variants={eventsContainer} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           <EventCard
@@ -183,7 +189,8 @@ function Work() {
         </motion.div>
       </div>
 
-    </div>
+      </div>
+    </section>
   )
 }
 
