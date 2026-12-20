@@ -2,7 +2,7 @@
 
 Minimal personal portfolio built with React and Vite to showcase projects, skills, and contact information.
 
-Live demo: [https:www.prabodsandaruwan.dev
+Live demo: [https://www.prabodsandaruwan.dev
 ](https://www.prabodsandaruwan.dev)
 ## Features
 - Clean, responsive layout
